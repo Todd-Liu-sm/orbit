@@ -1,0 +1,6 @@
+{
+  "version": 1,
+  "kind": "分析",
+  "name": "异常计数",
+  "code": "const errors=data.threads.flatMap(t=>t.events).filter(e=>e.kind==='error')\nemit('近期异常记录 '+errors.length+' 条，需回看时间线确认是否解决。')"
+}

@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.orbit-test/
+*.log
+plugin/.mcp.json
+plugin/hooks/hooks.json
+*.tsbuildinfo

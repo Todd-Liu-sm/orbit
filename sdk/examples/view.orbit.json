@@ -1,0 +1,6 @@
+{
+  "version": 1,
+  "kind": "视图",
+  "name": "协作星图",
+  "code": "app.style.cssText='display:flex;flex-wrap:wrap;gap:12px;font:14px system-ui;color:#165243'\napp.replaceChildren()\nfor (const [i,t] of data.threads.entries()) {\n  const card=document.createElement('div')\n  card.style.cssText='padding:18px;border-radius:20px;background:#ebf6f1'\n  card.textContent=(t.parent?'↳ 子 Agent ':'✦ 主 Agent ')+(i+1)+' · '+t.events.length+' 个近期事件'\n  app.append(card)\n}"
+}

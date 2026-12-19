@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "kind": "角色",
+  "name": "青柠",
+  "look": {
+    "type": 2,
+    "variant": 1,
+    "color": "#66c498",
+    "accent": "#fff7d1",
+    "glasses": true,
+    "name": "青柠"
+  }
+}

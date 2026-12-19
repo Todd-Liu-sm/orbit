@@ -1,0 +1,6 @@
+{
+  "version": 1,
+  "kind": "适配器",
+  "name": "逐行导入",
+  "code": "app.textContent='每行填写一个工作项。第一行是主任务，以下是子任务。导入时刻用作记录时间。'\nconst lines=data.raw.split(/\\r?\\n/).map(s=>s.trim()).filter(Boolean)\nif (!lines.length) emit([])\nelse emit(lines.map((s,i)=>({title:s,parent:i?0:undefined,state:'idle',events:[{kind:'plan',text:s,time:Date.now()}]})))"
+}

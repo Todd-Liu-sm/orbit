@@ -1,0 +1,57 @@
+.timeboard .line button,
+.timeboard select {
+  font-size: 12px;
+  padding: 6px 9px;
+}
+.timewrap {
+  overflow-x: auto;
+}
+.timechart {
+  min-width: 520px;
+  display: grid;
+  gap: 7px;
+}
+.timeaxis {
+  display: flex;
+  justify-content: space-between;
+  margin-left: 121px;
+}
+.timechart .lane small {
+  width: 112px;
+  overflow-wrap: anywhere;
+  position: sticky;
+  left: 0;
+  background: white;
+  z-index: 1;
+}
+.timechart .lane > div {
+  height: 42px;
+  background: repeating-linear-gradient(#eef2ef 0 5px, #fff 5px 6px);
+}
+.timebucket {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  background: none;
+  border: none;
+  padding: 0;
+  border-radius: 2px;
+}
+.timebucket:hover,
+.timebucket:focus-visible {
+  background: #d5ded9;
+  outline: 1px solid var(--accent);
+}
+.timechart .timebucket i {
+  position: absolute;
+  width: calc(100% - 1px);
+  left: 0;
+  height: 5px;
+  border-radius: 2px;
+}
+.timegap {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  border-left: 1px dashed #94aba3;
+}

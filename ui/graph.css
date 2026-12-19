@@ -1,0 +1,318 @@
+.network {
+  background: white;
+  border: 1px solid #dce6e0;
+  border-radius: 16px;
+  overflow: hidden;
+  container-type: inline-size;
+}
+.netbar,
+.netfoot {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding: 10px 14px;
+}
+.netbar + .netbar {
+  padding-top: 0;
+  justify-content: space-between;
+}
+.netbar button {
+  padding: 5px;
+  border: none;
+  background: #f3f7f4;
+  font-size: 12px;
+}
+.netbar select {
+  max-width: 54%;
+  padding: 5px 8px;
+  font-size: 12px;
+}
+.netbar small span {
+  color: #3471b9;
+}
+.netarea {
+  overflow: auto;
+  cursor: grab;
+  user-select: none;
+  scrollbar-width: thin;
+  background-color: #eff5f1;
+  background-image: radial-gradient(#cdded6 1px, transparent 1px);
+  background-size: 16px 16px;
+  border-block: 1px solid #e1ebe5;
+  overscroll-behavior: contain;
+}
+.netarea:active {
+  cursor: grabbing;
+}
+.netplane {
+  position: absolute;
+  transform-origin: 0 0;
+  top: 0;
+  left: 0;
+}
+.wires {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.wires path {
+  fill: none;
+  stroke: #469783;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.wires .backlink {
+  stroke: #4781c3;
+  stroke-dasharray: 4 5;
+  stroke-width: 1.6;
+}
+.task-station {
+  position: absolute;
+  width: 216px;
+  height: 166px;
+}
+.network .task-actor {
+  position: absolute;
+  bottom: 103px;
+  left: 0;
+  width: 100%;
+  display: flex;
+  align-items: end;
+  justify-content: start;
+  gap: 7px;
+  padding: 0 10px;
+  border: none;
+  background: none;
+  z-index: 2;
+}
+.task-actor > span:last-child {
+  margin-bottom: 5px;
+  background: #ffffffec;
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.jumper {
+  animation: workingHop 0.5s ease-in-out;
+  flex: none;
+}
+.task-actor {
+  animation: arrival 0.7s cubic-bezier(0.22, 0.73, 0.32, 1) both;
+}
+@keyframes arrival {
+  0% {
+    opacity: 0;
+    transform: translate(var(--fromX), var(--fromY));
+  }
+  40% {
+    opacity: 1;
+  }
+  90% {
+    transform: translateY(3px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+@keyframes workingHop {
+  45% {
+    transform: translate(3px, -8px) rotate(5deg);
+  }
+}
+.task-base {
+  position: absolute;
+  top: 60px;
+  width: 100%;
+  height: 106px;
+  background: white;
+  border-radius: 17px;
+  border: 1px solid #bed4ca;
+  border-top: 4px solid var(--tone, #75ab99);
+  box-shadow:
+    0 4px 0 #ccded5,
+    0 8px 18px #233e3410;
+}
+.busy .task-base {
+  box-shadow:
+    0 3px 0 #86beac,
+    0 0 0 4px #a8dfca4d;
+}
+.targeted .task-base {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+.network .task-title {
+  padding: 7px 12px 0;
+  border: none;
+  background: none;
+  width: 100%;
+  text-align: left;
+  display: block;
+}
+.task-title b {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-height: 17px;
+  height: 34px;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+.task-title span {
+  font-size: 11px;
+  color: #62776c;
+}
+.task-title i {
+  display: inline-block;
+  height: 7px;
+  width: 7px;
+  border-radius: 50%;
+  background: #98aba2;
+  margin-right: 6px;
+}
+.busy .task-title i {
+  background: #22af82;
+}
+.finished .task-title i {
+  background: #4486c9;
+}
+.milestones {
+  display: flex;
+  align-items: center;
+  padding: 4px 9px;
+  gap: 7px;
+}
+.milestones button {
+  border: none;
+  position: relative;
+  flex: 1;
+  font-size: 10px;
+  white-space: nowrap;
+  background: #eef4f0;
+  padding: 3px 1px;
+  border-radius: 5px;
+}
+.milestones button + button:before {
+  content: '›';
+  position: absolute;
+  left: -5px;
+  color: #79988a;
+}
+.milestones button:last-child {
+  background: #d8f3e9;
+  color: #17634c;
+}
+.milestones .error,
+.milestones button.error:last-child {
+  color: #a34213;
+  background: #ffe8d9;
+}
+.network button:hover {
+  color: var(--accent);
+}
+.network .fork {
+  position: absolute;
+  left: 50%;
+  top: 163px;
+  transform: translateX(-50%);
+  padding: 1px 7px;
+  font-size: 11px;
+  gap: 1px;
+  border-radius: 15px;
+}
+.netfoot {
+  justify-content: space-between;
+  padding: 7px 14px;
+}
+@container (max-width:490px) {
+  .netbar,
+  .netfoot {
+    padding: 7px 9px;
+  }
+  .netbar select {
+    max-width: 100%;
+  }
+  .netbar h3 {
+    font-size: 13px;
+  }
+  .netbar:first-child small {
+    display: none;
+  }
+  .netbar button {
+    padding: 4px;
+  }
+  .netbar {
+    gap: 4px;
+  }
+  .netbar small {
+    font-size: 11px;
+  }
+}
+.navigator {
+  width: 100%;
+  height: 74px;
+  background: #f7faf8;
+  padding: 4px 12px;
+  display: block;
+}
+.navigator rect {
+  cursor: pointer;
+}
+.navigator rect:hover {
+  fill: #dd7327;
+}
+.trace {
+  padding: 10px 16px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+}
+.trace button {
+  font-size: 12px;
+  padding: 5px 9px;
+}
+.rail {
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.rail > div {
+  height: 108px;
+}
+.runner {
+  position: absolute;
+  top: 5px;
+  transition: left 0.42s ease-in-out;
+}
+.rail button {
+  position: absolute;
+  top: 52px;
+  width: 102px;
+  display: grid;
+  gap: 2px;
+  overflow: visible;
+}
+.rail button + button:before {
+  content: '→';
+  position: absolute;
+  left: -21px;
+  top: 10px;
+  color: #478975;
+}
+.trace-detail {
+  text-align: left;
+  border: none;
+  background: none;
+  overflow-wrap: anywhere;
+  color: var(--accent);
+}
+.still .runner {
+  transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .runner {
+    transition: none;
+  }
+}

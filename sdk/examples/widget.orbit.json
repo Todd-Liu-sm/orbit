@@ -1,0 +1,6 @@
+{
+  "version": 1,
+  "kind": "组件",
+  "name": "验证记录",
+  "code": "const n=data.threads.flatMap(t=>t.events).filter(e=>e.kind==='test').length\napp.style.cssText='color:#197963;font:600 18px system-ui;padding:16px'\napp.textContent='近期验证事件 · '+n"
+}
