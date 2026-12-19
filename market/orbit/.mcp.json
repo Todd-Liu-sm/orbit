@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "orbit": {
+      "command": "node",
+      "args": [
+        "${PLUGIN_ROOT}/observer/mcp.mjs"
+      ]
+    }
+  }
+}

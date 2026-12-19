@@ -1,27 +1,7 @@
-import { writeFileSync, existsSync, mkdirSync } from 'node:fs'
+import { existsSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { execFileSync } from 'node:child_process'
-if (!existsSync('dist/index.html')) throw Error('请先运行 npm run build')
-const mcpServers = { orbit: { command: process.execPath, args: [resolve('observer/mcp.mjs')] } }
-writeFileSync('plugin/.mcp.json', JSON.stringify({ mcpServers }, null, 2))
-mkdirSync('plugin/hooks', { recursive: true })
-const hooks = Object.fromEntries(
-  ['SessionStart', 'SubagentStart', 'UserPromptSubmit'].map((event) => [
-    event,
-    [
-      {
-        hooks: [
-          {
-            type: 'command',
-            command: 'node "' + resolve('observer/hooks.mjs').replaceAll('\\', '/') + '"',
-            timeout: 5,
-          },
-        ],
-      },
-    ],
-  ]),
-)
-writeFileSync('plugin/hooks/hooks.json', JSON.stringify({ hooks }, null, 2))
+import './plugin-pack.mjs'
 const cli = resolve(process.env.APPDATA || '.', 'npm/node_modules/@openai/codex/bin/codex.js')
 function run(...args) {
   return execFileSync(

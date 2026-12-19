@@ -8,6 +8,7 @@
     "test": "node --test checks/*.test.mjs",
     "start": "node observer/open.mjs",
     "serve": "node observer/host.mjs",
+    "packagePlugin": "npm run build && node plugin-pack.mjs",
     "installPlugin": "node plugin-install.mjs",
     "smoke": "node checks/native.mjs",
     "test:ui": "node checks/browser.mjs",

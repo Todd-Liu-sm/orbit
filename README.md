@@ -2,13 +2,34 @@
 
 在原生 Codex 中下达任务、补充意见、暂停和审批。Orbit 通过本机插件显示工作记录、用量与项目记忆。它不会为了填充画布生成任务或启动子 Agent。
 
+## 从 GitHub 安装
+
+在 Windows 上准备好 Git、Node.js 24 和支持 `codex plugin` 的 Codex CLI。确保桌面端也能找到 `node`。插件已包含网页和本机服务，无需安装 npm 依赖或编译。
+
+可直接把这段话发给能操作本机终端的 Codex：
+
+> 请从 https://github.com/Todd-Liu-sm/orbit 安装 Orbit。先检查 Git、Node.js 24 和 Codex CLI，再按 README 添加 GitHub 插件市场并安装 orbit@orbit-local。若已有同名市场，先核对来源。保留我的钩子信任设置。
+
+也可以在 PowerShell 中运行：
+
+```powershell
+codex plugin marketplace add Todd-Liu-sm/orbit --ref master
+codex plugin add orbit@orbit-local
+```
+
+这是作者维护的 GitHub 市场。若已通过源码注册过同名市场，请继续使用原来源，避免重复注册。GitHub 用户更新时先运行 `codex plugin marketplace upgrade orbit-local`，再执行上面的第二条命令。安装或更新后重新打开 Codex。
+
+Orbit 在本机读取 Codex 会话记录。打开观察台和手动查询记忆无需信任钩子。要启用自动恢复，请先阅读下方的数据说明并检查钩子。
+
 ## 打开
 
 在当前项目的 Codex 对话中说「用 Orbit 打开当前工作区的交互台」，或调用 `$orbit:orbit`。优先使用 Codex 内置浏览器，已有面板可复用。如果当前对话仍加载旧工具，重新打开 Codex 后再试。只有旧版 `open_workspace` 的会话缺少 `query_memory`。
 
 Orbit 提供的是可在 Codex 内置浏览器中显示的本机网页。插件无法保证宿主始终提供侧栏、全屏或当前标签页信号。全屏被限制时，点击全屏会切换展开布局，再使用宿主的面板展开功能。
 
-首次在另一台 Windows 机器部署时，需装好本机 Codex、Node.js 24 和 npm。以下命令在工程根目录执行。
+## 从源码开发
+
+准备好本机 Codex、Node.js 24 和 npm。在工程根目录执行以下命令。
 
 ```powershell
 npm ci
@@ -16,7 +37,7 @@ npm run build
 npm run installPlugin
 ```
 
-安装器注册本地市场 `orbit-local`，并为这台机器生成 MCP 与钩子路径。移动工程后重新安装。手工运行 `npm start` 只会输出本机私有链接，保留包含 # 的完整链接，勿转发。前台诊断用 `npm run serve`。服务仅监听 127.0.0.1，空闲约一小时自动退出。
+安装器生成插件包并通过本地市场 `orbit-local` 安装。发布更新时运行 `npm run packagePlugin` 并提交生成的 `market/orbit/`。手工运行 `npm start` 只会输出本机私有链接，保留包含 # 的完整链接，勿转发。前台诊断用 `npm run serve`。服务仅监听 127.0.0.1，空闲约一小时自动退出。
 
 ## 日常使用
 

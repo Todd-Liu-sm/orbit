@@ -1,1 +1,20 @@
-{"name":"orbit-local","interface":{"displayName":"Orbit 本地工具"},"plugins":[{"name":"orbit","source":{"source":"local","path":"./plugin"},"policy":{"installation":"AVAILABLE","authentication":"ON_INSTALL"},"category":"Productivity"}]}
+{
+  "name": "orbit-local",
+  "interface": {
+    "displayName": "Orbit · Todd-Liu-sm"
+  },
+  "plugins": [
+    {
+      "name": "orbit",
+      "source": {
+        "source": "local",
+        "path": "./market/orbit"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

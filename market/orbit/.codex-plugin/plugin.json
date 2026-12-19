@@ -1,0 +1,23 @@
+{
+  "name": "orbit",
+  "version": "2.0.1",
+  "description": "观察原生 Codex 对话、子 Agent、用量和项目记忆",
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Orbit 交互台",
+    "shortDescription": "原生对话观察、动态画布和项目记忆",
+    "defaultPrompt": [
+      "打开此工作区的 Orbit 交互台"
+    ],
+    "developerName": "Todd-Liu-sm",
+    "category": "Developer Tools",
+    "longDescription": "在 Windows 上查看本机 Codex 的任务委派、协作时间线、用量与项目记忆。需要 Node.js 24。自动恢复需另行信任钩子并启用。",
+    "websiteURL": "https://github.com/Todd-Liu-sm/orbit",
+    "brandColor": "#117B65"
+  },
+  "author": {
+    "name": "Todd-Liu-sm"
+  },
+  "repository": "https://github.com/Todd-Liu-sm/orbit"
+}
